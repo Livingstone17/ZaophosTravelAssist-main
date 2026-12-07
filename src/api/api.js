@@ -1,7 +1,7 @@
 import axios from "axios";
 
 export const getPlacesData = async (type, sw, ne, signal) => {
-    const url = process.env.RAPID_API_KEY;
+    const url = process.env.REACT_APP_RAPID_API_KEY;
     if (!url) {
         throw new Error("Places API is not configured. Set RAPID_API_KEY to a server-side proxy.");
     }

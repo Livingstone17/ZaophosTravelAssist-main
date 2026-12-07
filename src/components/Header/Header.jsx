@@ -5,15 +5,15 @@ import SearchIcon from '@material-ui/icons/Search';
 
 import useStyles from './styles';
 
-function Header({setCoordinates}) {
+function Header({ setCoordinates }) {
     const classes = useStyles();
-    const [autocomplete,setAutocomplete] = useState(null)
+    const [autocomplete, setAutocomplete] = useState(null)
 
-    const onLoad = (autoC) =>{
+    const onLoad = (autoC) => {
         setAutocomplete(autoC)
     }
 
-    const onPlaceChanged = () =>{
+    const onPlaceChanged = () => {
         const place = autocomplete?.getPlace();
         if (!place?.geometry?.location) return;
         setCoordinates({
@@ -21,28 +21,28 @@ function Header({setCoordinates}) {
             lng: place.geometry.location.lng()
         });
     }
-  return (
-   <AppBar position='static' color='secondary'>
-        <Toolbar className={classes.toolbar}>
-            <Typography variant='h5' className={classes.title}>
-                ZTravelAssist
-            </Typography>
-            <Box display='flex'>
-                <Typography variant='h6' className={classes.title}>
-                    Explore new places
+    return (
+        <AppBar position='static' color='secondary'>
+            <Toolbar className={classes.toolbar}>
+                <Typography variant='h5' className={classes.title}>
+                    Travelar
                 </Typography>
-            <Autocomplete onLoad={onLoad} onPlaceChanged={onPlaceChanged}>
-                <div className={classes.search}>
-                    <div className={classes.searchIcon}>
-                        <SearchIcon />
-                    </div>
-                    <InputBase placeholder='search ....' classes={{root:classes.inputRoot, input:classes.inputInput}} />
-                </div>
-            </Autocomplete>
-            </Box>
-        </Toolbar>
-   </AppBar>
-  )
+                <Box display='flex'>
+                    <Typography variant='h6' className={classes.title}>
+                        Explore new places
+                    </Typography>
+                    <Autocomplete onLoad={onLoad} onPlaceChanged={onPlaceChanged}>
+                        <div className={classes.search}>
+                            <div className={classes.searchIcon}>
+                                <SearchIcon />
+                            </div>
+                            <InputBase placeholder='search ....' classes={{ root: classes.inputRoot, input: classes.inputInput }} />
+                        </div>
+                    </Autocomplete>
+                </Box>
+            </Toolbar>
+        </AppBar>
+    )
 }
 
 export default Header;

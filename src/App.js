@@ -57,7 +57,7 @@ function App() {
         return () => abortControllerRef.current?.abort();
     }, [type, bounds]);
 
-    const googleMapsApiKey = process.env.G_MAPS_API_KEY;
+    const googleMapsApiKey = process.env.REACT_APP_GOOGLE_MAPS_API_KEY;
 
     if (!googleMapsApiKey) {
         return <Typography role="alert" color="error" style={{ padding: 24 }}>
